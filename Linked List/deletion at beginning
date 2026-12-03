@@ -1,0 +1,57 @@
+using System;
+class Node{
+    public int data;
+    public Node next;
+    public Node(int val){
+        data=val;
+        next=null;
+    }
+}
+class List{
+    public Node head;
+    public Node tail;
+    public List(){
+     head=tail=null;
+    }
+public void pushBack(int val){
+Node newNode=new Node(val);
+if(head==null){
+    head=tail=newNode;
+}
+    else{
+        tail.next=newNode;
+        tail=newNode;
+    }
+}
+public void popFront(){
+    if(head==null){
+        Console.WriteLine("list is not found");
+        return;
+    }
+Node temp=head;
+head=head.next;
+if(head==null){
+    tail=null;
+}
+    temp.next=null;
+}
+    public void printll(){
+        Node temp=head;
+        while(temp!=null){
+            Console.Write(temp.data+" ");
+            temp=temp.next;
+        }
+        Console.WriteLine();
+    }
+}
+
+public class HelloWorld {
+    public static void Main(string[] args) {
+    List ll=new List();
+    ll.pushBack(10);
+    ll.pushBack(20);
+    ll.pushBack(30);
+    ll.printll();
+    ll.popFront();
+    ll.printll();
+    }
