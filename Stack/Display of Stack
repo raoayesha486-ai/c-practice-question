@@ -1,0 +1,15 @@
+using System;
+using System.Collections.Generic;
+public class HelloWorld {
+    public static void Main(string[] args) {
+    Stack<int> st=new Stack<int>();
+    st.Push(1);
+    st.Push(2);
+    st.Push(3);
+    st.Push(4);
+    // Console.WriteLine(st.Peek());
+    for(int i=0;i<4;i++){
+        Console.Write(st.Pop()+" ");
+    }
+    }
+}
